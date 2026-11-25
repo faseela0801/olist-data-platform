@@ -1,0 +1,168 @@
+=== 01_total_revenue (1 rows, 0.24s) ===
+total_revenue total_freight  orders  customers  items_sold
+  13494400.74    2241126.29   98199      94983      112101
+
+=== 02_monthly_revenue (26 rows, 1.43s) ===
+year_month    revenue  orders mom_growth_pct
+   2016-09     207.86       2           None
+   2016-10   44507.30     290        21312.2
+   2016-11          0       0         -100.0
+   2016-12      10.90       1           None
+   2017-01  120098.27     787      1101719.0
+   2017-02  244959.35    1718          104.0
+   2017-03  368341.32    2617           50.4
+   2017-04  353842.98    2377           -3.9
+   2017-05  503159.19    3640           42.2
+   2017-06  429916.61    3205          -14.6
+   2017-07  492287.30    3946           14.5
+   2017-08  568245.79    4272           15.4
+   2017-09  621415.91    4227            9.4
+   2017-10  660179.62    4547            6.2
+   2017-11 1003862.14    7421           52.1
+   2017-12  742183.79    5618          -26.1
+   2018-01  945456.29    7187           27.4
+   2018-02  837895.43    6624          -11.4
+   2018-03  981051.06    7168           17.1
+   2018-04  993592.98    6919            1.3
+   2018-05  992871.75    6833           -0.1
+   2018-06  863265.53    6145          -13.1
+   2018-07  878044.27    6233            1.7
+   2018-08  848860.10    6421           -3.3
+   2018-09     145.00       1         -100.0
+   2018-10          0       0         -100.0
+
+=== 03_yoy_growth (9 rows, 0.12s) ===
+ calendar_month   month_label revenue_2017 revenue_2018 yoy_growth_pct
+            1.0       January    120098.27    945456.29          687.2
+            2.0      February    244959.35    837895.43          242.1
+            3.0         March    368341.32    981051.06          166.3
+            4.0         April    353842.98    993592.98          180.8
+            5.0           May    503159.19    992871.75           97.3
+            6.0          June    429916.61    863265.53          100.8
+            7.0          July    492287.30    878044.27           78.4
+            8.0        August    568245.79    848860.10           49.4
+            NaN Jan-Aug total   3080850.81   7341037.41          138.3
+
+=== 04_top_products (10 rows, 0.29s) ===
+                      product_id              category  units_sold  revenue avg_price
+bb50f2e236e5eea0100680137654686c         health_beauty         195 63885.00    327.62
+6cdd53843498f92890544667809f1595         health_beauty         156 54730.20    350.83
+d6160fb7873f184099d9bc95e30376af             computers          35 48899.34   1397.12
+d1c427060a0f73f6b889a5c7c61f2ac4 computers_accessories         341 46916.51    137.59
+99a4788cb24856965c36a24e339b6058        bed_bath_table         487 42938.66     88.17
+3dd2a17168ec895c781a9191c1e95ad7 computers_accessories         274 41082.60    149.94
+25c38557cf793876c5abdd5931f922db                  baby          38 38907.32   1023.88
+5f504b3a1c75b73d6151be81eb05bdc9            cool_stuff          63 37733.90    598.95
+53b36df67ebb7c41585e8d54d6772e08         watches_gifts         323 37683.42    116.67
+aca2eb7d00ea1a7b8ebd4e68314663af       furniture_decor         527 37608.90     71.36
+
+=== 05_top_categories (15 rows, 1.47s) ===
+             category  units_sold  orders    revenue revenue_share_pct avg_price
+        health_beauty        9634    8800 1255695.13               9.3    130.34
+        watches_gifts        5970    5604 1198185.21               8.9    200.70
+       bed_bath_table       11097    9399 1035964.06               7.7     93.36
+       sports_leisure        8590    7673  979740.92               7.3    114.06
+computers_accessories        7781    6654  904322.02               6.7    116.22
+      furniture_decor        8298    6425  727465.05               5.4     87.67
+           housewares        6915    5847  626825.80               4.6     90.65
+           cool_stuff        3779    3616  620770.49               4.6    164.27
+                 auto        4204    3872  586585.73               4.3    139.53
+         garden_tools        4328    3505  481009.94               3.6    111.14
+                 toys        4083    3855  479808.54               3.6    117.51
+                 baby        3043    2868  410312.20               3.0    134.84
+            perfumery        3402    3146  396599.31               2.9    116.58
+            telephony        4527    4183  322342.64               2.4     71.20
+     office_furniture        1690    1272  273580.70               2.0    161.88
+
+=== 06_customer_lifetime_value (1 rows, 0.41s) ===
+ customers avg_clv median_clv  max_clv avg_clv_one_time avg_clv_repeat
+     94983  142.07      89.89 13440.00           138.38         259.95
+
+=== 07_repeat_customer_rate (1 rows, 0.08s) ===
+ customers  repeat_customers repeat_rate_pct
+     94983              2887            3.04
+
+=== 08_average_order_value (4 rows, 0.13s) ===
+   period  orders aov_items_only aov_with_freight
+     2016     293         152.65           176.29
+     2017   44375         137.66           159.79
+     2018   53531         137.14           160.53
+All years   98199         137.42           160.24
+
+=== 09_regional_performance (27 rows, 2.26s) ===
+      region state          state_name    revenue  orders avg_order_value revenue_share_pct
+   Southeast    SP           Sao Paulo 5165781.70   41130          125.60              38.3
+   Southeast    RJ      Rio de Janeiro 1811484.23   12698          142.66              13.4
+   Southeast    MG        Minas Gerais 1573269.18   11493          136.89              11.7
+       South    RS   Rio Grande do Sul  742639.78    5415          137.14               5.5
+       South    PR              Parana  675928.19    4980          135.73               5.0
+       South    SC      Santa Catarina  518276.28    3600          143.97               3.8
+   Northeast    BA               Bahia  506878.84    3342          151.67               3.8
+Central-West    DF    Federal District  300085.75    2117          141.75               2.2
+Central-West    GO               Goias  288157.45    1997          144.30               2.1
+   Southeast    ES      Espirito Santo  273622.03    2019          135.52               2.0
+   Northeast    PE          Pernambuco  261528.44    1642          159.27               1.9
+   Northeast    CE               Ceara  226495.86    1325          170.94               1.7
+       North    PA                Para  178821.12     969          184.54               1.3
+Central-West    MT         Mato Grosso  156398.63     902          173.39               1.2
+   Northeast    MA            Maranhao  119604.42     739          161.85               0.9
+Central-West    MS  Mato Grosso do Sul  116584.75     707          164.90               0.9
+   Northeast    PB             Paraiba  114625.21     529          216.68               0.8
+   Northeast    PI               Piaui   86660.09     490          176.86               0.6
+   Northeast    RN Rio Grande do Norte   83034.98     482          172.27               0.6
+   Northeast    AL             Alagoas   80314.81     411          195.41               0.6
+   Northeast    SE             Sergipe   59096.94     346          170.80               0.4
+       North    TO           Tocantins   49407.99     278          177.73               0.4
+       North    RO            Rondonia   46150.54     247          186.84               0.3
+       North    AM            Amazonas   22356.84     147          152.09               0.2
+       North    AC                Acre   15982.95      81          197.32               0.1
+       North    AP               Amapa   13474.30      68          198.15               0.1
+       North    RR             Roraima    7739.44      45          171.99               0.1
+
+=== 10_delivery_performance (24 rows, 0.16s) ===
+purchase_month  delivered_orders avg_delivery_days  late_orders late_pct avg_days_late
+       2016-09                 1              54.8            1    100.0          36.0
+       2016-10               265              19.6            2      0.8           9.5
+       2016-12                 1               4.7            0      0.0          None
+       2017-01               750              12.6           22      2.9          20.2
+       2017-02              1653              13.2           49      3.0          20.8
+       2017-03              2546              13.0          116      4.6          25.4
+       2017-04              2303              14.9          151      6.6          12.3
+       2017-05              3545              11.3          106      3.0          12.5
+       2017-06              3135              12.0           95      3.0          14.3
+       2017-07              3872              11.6          108      2.8          11.7
+       2017-08              4193              11.1          122      2.9           8.8
+       2017-09              4150              11.9          182      4.4           9.4
+       2017-10              4478              11.9          187      4.2           9.2
+       2017-11              7288              15.2          904     12.4          11.2
+       2017-12              5513              15.4          411      7.5           9.7
+       2018-01              7069              14.1          403      5.7          11.9
+       2018-02              6555              16.9          926     14.1          12.6
+       2018-03              7003              16.3         1328     19.0          10.0
+       2018-04              6798              11.5          306      4.5          10.4
+       2018-05              6749              11.4          443      6.6           7.1
+       2018-06              6096               9.2           71      1.2          13.4
+       2018-07              6156               9.0          208      3.4           8.4
+       2018-08              6351               7.7          393      6.2           4.4
+    All months             96470              12.6         6534      6.8          10.6
+
+=== 10b_review_score_by_delivery (2 rows, 0.09s) ===
+delivery_outcome  reviewed_orders avg_review_score low_score_pct
+         on time            89443             4.29           9.3
+            late             6381             2.27          62.4
+
+=== 11_payment_analysis (4 rows, 1.10s) ===
+payment_type  payments  orders total_value value_share_pct avg_payment avg_installments
+ credit_card     75905   75618 12350042.56            78.5      162.70              3.5
+      boleto     19539   19539  2826802.30            18.0      144.67              1.0
+     voucher      5613    3745   349874.40             2.2       62.33              1.0
+  debit_card      1516    1515   212417.75             1.3      140.12              1.0
+
+=== 12_customer_segmentation (6 rows, 0.64s) ===
+                   segment  customers customer_share_pct total_revenue revenue_share_pct avg_revenue avg_recency_days
+Lapsed high-value one-time      22487               23.7    5277870.34              39.1      234.71              414
+Recent high-value one-time      22602               23.8    5248139.74              38.9      232.20              161
+ Lapsed low-value one-time      23695               24.9    1119729.40               8.3       47.26              414
+ Recent low-value one-time      23312               24.5    1098192.83               8.1       47.11              161
+       Loyal repeat buyers       1577                1.7     415708.05               3.1      263.61              161
+      Lapsed repeat buyers       1310                1.4     334760.38               2.5      255.54              402
