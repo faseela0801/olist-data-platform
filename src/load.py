@@ -41,11 +41,12 @@ TABLE_KEYS = {
 
 
 def to_records(df: pd.DataFrame) -> list[tuple]:
-    """Convert DataFrame values to plain Python objects."""
+    """Convert a DataFrame to plain Python values with missing values as None."""
     return [
         tuple(
-            None if pd.isna(value) else value.item()
-            if hasattr(value, "item") else value
+            None if pd.isna(value) else (
+                value.item() if hasattr(value, "item") else value
+            )
             for value in row
         )
         for row in df.itertuples(index=False, name=None)
@@ -103,11 +104,19 @@ def count_rows(conn: Connection, schema: str, table: str) -> int:
 
 
 def load_all(engine: Engine, tables: dict[str, pd.DataFrame],
-             verify: bool = True) -> dict[str, int]:
-    """Upsert every table into staging inside a single transaction."""
-    logger.info("Starting load into schema '%s'", STAGING_SCHEMA)
+             strict_counts: bool = True) -> dict[str, int]:
+    """Upsert every table into staging inside a single transaction.
+
+    strict_counts=True  (full load): the table must hold exactly the rows sent.
+    strict_counts=False (incremental): the table must hold at least the rows
+    sent, because it legitimately contains rows from earlier loads.
+
+    Returns the number of rows sent per table.
+    """
+    logger.info("Starting load into schema '%s' (strict_counts=%s)",
+                STAGING_SCHEMA, strict_counts)
     started = time.perf_counter()
-    row_counts = {}
+    rows_sent = {}
 
     with engine.begin() as conn:  # commits at the end, rolls back on any error
         for name, pk_cols in TABLE_KEYS.items():
@@ -115,20 +124,21 @@ def load_all(engine: Engine, tables: dict[str, pd.DataFrame],
             t0 = time.perf_counter()
             sent = upsert_dataframe(conn, STAGING_SCHEMA, name, df, pk_cols)
             in_table = count_rows(conn, STAGING_SCHEMA, name)
-            row_counts[name] = in_table
+            rows_sent[name] = sent
             logger.info("Loaded %-12s sent=%10s in_table=%10s (%.1fs)",
                         name, f"{sent:,}", f"{in_table:,}",
                         time.perf_counter() - t0)
 
-            if verify and in_table != sent:
+            mismatch = (in_table != sent) if strict_counts else (in_table < sent)
+            if mismatch:
                 raise ValueError(
                     f"{name}: row count mismatch after load "
                     f"(sent {sent:,}, table has {in_table:,}). Rolling back."
                 )
 
     logger.info("Load committed for %d tables in %.1fs",
-                len(row_counts), time.perf_counter() - started)
-    return row_counts
+                len(rows_sent), time.perf_counter() - started)
+    return rows_sent
 
 
 def main() -> None:
