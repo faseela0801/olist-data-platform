@@ -1,8 +1,8 @@
-=== 01_total_revenue (1 rows, 0.24s) ===
+=== 01_total_revenue (1 rows, 0.19s) ===
 total_revenue total_freight  orders  customers  items_sold
   13494400.74    2241126.29   98199      94983      112101
 
-=== 02_monthly_revenue (26 rows, 1.43s) ===
+=== 02_monthly_revenue (26 rows, 1.51s) ===
 year_month    revenue  orders mom_growth_pct
    2016-09     207.86       2           None
    2016-10   44507.30     290        21312.2
@@ -43,7 +43,7 @@ year_month    revenue  orders mom_growth_pct
             8.0        August    568245.79    848860.10           49.4
             NaN Jan-Aug total   3080850.81   7341037.41          138.3
 
-=== 04_top_products (10 rows, 0.29s) ===
+=== 04_top_products (10 rows, 0.39s) ===
                       product_id              category  units_sold  revenue avg_price
 bb50f2e236e5eea0100680137654686c         health_beauty         195 63885.00    327.62
 6cdd53843498f92890544667809f1595         health_beauty         156 54730.20    350.83
@@ -56,7 +56,7 @@ d1c427060a0f73f6b889a5c7c61f2ac4 computers_accessories         341 46916.51    1
 53b36df67ebb7c41585e8d54d6772e08         watches_gifts         323 37683.42    116.67
 aca2eb7d00ea1a7b8ebd4e68314663af       furniture_decor         527 37608.90     71.36
 
-=== 05_top_categories (15 rows, 1.47s) ===
+=== 05_top_categories (15 rows, 1.61s) ===
              category  units_sold  orders    revenue revenue_share_pct avg_price
         health_beauty        9634    8800 1255695.13               9.3    130.34
         watches_gifts        5970    5604 1198185.21               8.9    200.70
@@ -74,22 +74,22 @@ computers_accessories        7781    6654  904322.02               6.7    116.22
             telephony        4527    4183  322342.64               2.4     71.20
      office_furniture        1690    1272  273580.70               2.0    161.88
 
-=== 06_customer_lifetime_value (1 rows, 0.41s) ===
+=== 06_customer_lifetime_value (1 rows, 0.43s) ===
  customers avg_clv median_clv  max_clv avg_clv_one_time avg_clv_repeat
      94983  142.07      89.89 13440.00           138.38         259.95
 
-=== 07_repeat_customer_rate (1 rows, 0.08s) ===
+=== 07_repeat_customer_rate (1 rows, 0.17s) ===
  customers  repeat_customers repeat_rate_pct
      94983              2887            3.04
 
-=== 08_average_order_value (4 rows, 0.13s) ===
+=== 08_average_order_value (4 rows, 0.18s) ===
    period  orders aov_items_only aov_with_freight
      2016     293         152.65           176.29
      2017   44375         137.66           159.79
      2018   53531         137.14           160.53
 All years   98199         137.42           160.24
 
-=== 09_regional_performance (27 rows, 2.26s) ===
+=== 09_regional_performance (27 rows, 2.20s) ===
       region state          state_name    revenue  orders avg_order_value revenue_share_pct
    Southeast    SP           Sao Paulo 5165781.70   41130          125.60              38.3
    Southeast    RJ      Rio de Janeiro 1811484.23   12698          142.66              13.4
@@ -119,7 +119,7 @@ Central-West    MS  Mato Grosso do Sul  116584.75     707          164.90       
        North    AP               Amapa   13474.30      68          198.15               0.1
        North    RR             Roraima    7739.44      45          171.99               0.1
 
-=== 10_delivery_performance (24 rows, 0.16s) ===
+=== 10_delivery_performance (24 rows, 0.12s) ===
 purchase_month  delivered_orders avg_delivery_days  late_orders late_pct avg_days_late
        2016-09                 1              54.8            1    100.0          36.0
        2016-10               265              19.6            2      0.8           9.5
@@ -146,19 +146,19 @@ purchase_month  delivered_orders avg_delivery_days  late_orders late_pct avg_day
        2018-08              6351               7.7          393      6.2           4.4
     All months             96470              12.6         6534      6.8          10.6
 
-=== 10b_review_score_by_delivery (2 rows, 0.09s) ===
+=== 10b_review_score_by_delivery (2 rows, 0.06s) ===
 delivery_outcome  reviewed_orders avg_review_score low_score_pct
          on time            89443             4.29           9.3
             late             6381             2.27          62.4
 
-=== 11_payment_analysis (4 rows, 1.10s) ===
+=== 11_payment_analysis (4 rows, 1.12s) ===
 payment_type  payments  orders total_value value_share_pct avg_payment avg_installments
  credit_card     75905   75618 12350042.56            78.5      162.70              3.5
       boleto     19539   19539  2826802.30            18.0      144.67              1.0
      voucher      5613    3745   349874.40             2.2       62.33              1.0
   debit_card      1516    1515   212417.75             1.3      140.12              1.0
 
-=== 12_customer_segmentation (6 rows, 0.64s) ===
+=== 12_customer_segmentation (6 rows, 0.61s) ===
                    segment  customers customer_share_pct total_revenue revenue_share_pct avg_revenue avg_recency_days
 Lapsed high-value one-time      22487               23.7    5277870.34              39.1      234.71              414
 Recent high-value one-time      22602               23.8    5248139.74              38.9      232.20              161
