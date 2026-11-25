@@ -20,6 +20,7 @@ WHERE i.is_revenue_order;
 -- Monthly revenue with month-over-month growth. The month spine comes from
 -- dim_date so months with no sales still appear and LAG compares real
 -- neighbouring months.
+
 WITH months AS (
     SELECT DISTINCT d.year_month
     FROM dw.dim_date d
@@ -46,10 +47,18 @@ SELECT
     year_month,
     revenue,
     orders,
-    round((revenue - LAG(revenue) OVER (ORDER BY year_month)) * 100.0
-          / NULLIF(LAG(revenue) OVER (ORDER BY year_month), 0), 1) AS mom_growth_pct
+    CASE
+        WHEN orders >= 100
+         AND LAG(orders) OVER (ORDER BY year_month) >= 100
+        THEN ROUND(
+            (revenue - LAG(revenue) OVER (ORDER BY year_month)) * 100.0
+            / NULLIF(LAG(revenue) OVER (ORDER BY year_month), 0),
+            1
+        )
+    END AS mom_growth_pct
 FROM filled
 ORDER BY year_month;
+
 
 -- @query 03_yoy_growth
 -- Year-over-year growth for January to August only: the months present in
