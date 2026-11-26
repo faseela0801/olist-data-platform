@@ -28,12 +28,13 @@ x-airflow-common: &airflow-common
     # Inside a container, "localhost" is the container itself.
     # The host machine (where the warehouse lives) is host.docker.internal.
     DB_HOST: host.docker.internal
-  volumes:
-    - ./dags:/opt/airflow/dags
-    - ./logs:/opt/airflow/logs
-    - ./src:/opt/airflow/src
-    - ./sql:/opt/airflow/sql
-    - ./data:/opt/airflow/data:ro
+volumes:
+  - ./dags:/opt/airflow/dags
+  - ./logs:/opt/airflow/logs
+  - ./src:/opt/airflow/src
+  - ./sql:/opt/airflow/sql
+  - ./data:/opt/airflow/data:ro
+  - ./data/processed:/opt/airflow/data/processed
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on: &airflow-common-depends-on
     postgres:
