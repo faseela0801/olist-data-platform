@@ -232,8 +232,9 @@ per_customer AS (
 scored AS (
     SELECT pc.customer_key, pc.frequency, pc.monetary,
            (r.ref_date - pc.last_purchase) AS recency_days,
-           NTILE(4) OVER (ORDER BY (r.ref_date - pc.last_purchase) DESC) AS r_score,
-           NTILE(4) OVER (ORDER BY pc.monetary) AS m_score
+            NTILE(4) OVER (ORDER BY (r.ref_date - pc.last_purchase) DESC,
+                                     pc.customer_key) AS r_score,
+            NTILE(4) OVER (ORDER BY pc.monetary, pc.customer_key) AS m_score
     FROM per_customer pc
     CROSS JOIN ref r
 ),
